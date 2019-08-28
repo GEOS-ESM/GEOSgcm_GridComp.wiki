@@ -1,3 +1,3 @@
 Welcome to the GEOSgcm_GridComp wiki!
 
-Pull Requests
+[Pull requests](https://github.com/GEOS-ESM/GEOSgcm_GridComp/wiki/Pull-requests)
