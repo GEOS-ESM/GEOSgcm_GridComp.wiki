@@ -16,7 +16,7 @@ cdo <baseline-exp>/scratch/...   <feature-exp>/scratch/...
    > Fixes #xxx
 5. Add the label "0-diff" in the PR
 
-# Approval process
+# Approval & Merge process
 
 1. CODEOWNERs teams will inspect all code changes to ensure that the changes appear sensible and that implementation quality is acceptable.    CODEOWNERs  may request changes.   If nontrivial changes are required, the verifications above will need to be repeated.
 2. Gatekeeper will verify the zero-diff nature of the change by repeating the steps above.
