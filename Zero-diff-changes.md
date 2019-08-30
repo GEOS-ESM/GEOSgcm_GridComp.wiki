@@ -1,6 +1,6 @@
 # Submitters responsibilities for submitting a PR
 
-## Step 0. Open an issue
+## Step 0. Start by opening an _issue_ (not a _pull request_)
 Assign the issue to the GCM team leader and only proceed with a PR when the team leader has approved.   It is anticipated that some features will be delayed over significant periods of time while other priorities are addressed in the main development stream.
 
 ## Step 1. Update your feature branch from develop
@@ -16,6 +16,8 @@ Use `git rebase`
 If there are conflicts, you need to resolve them and commit.  (See ????)
 
 ### Option B: Otherwise ...
+Use `git merge`
+
 ```script
 % git checkout develop
 % git pull origin 
@@ -24,25 +26,26 @@ If there are conflicts, you need to resolve them and commit.  (See ????)
 ```
 If there are conflicts, you need to resolve them and commit. (See ???)
 
-## Step 2. Build on discover
-   1. baseline from head of develop branch
-   2. evaluation version from your feature branch 
-## Step 3. Perform a 1 day run (Q: do we want to specify which options are selected in `gcm_setup`?)
-   1. baseline
-   2. evaluation version
-## Step 4. Verify results are identical
+## Step 2. Verify zero-diff nature
 
-```diff
-- cdo <baseline-exp>/scratch/...   <feature-exp>/scratch/...
-```
+Perform the following sequence of tests.   If a test fails, do not waste resources on subsequent tests until the issue is addressed.
+
+1. 1-day free run (AMIP) with both baseline and feature executables  
+   Verify all checkpoint/restart files between baseline and feature experiments are identical
+2. 1-day REPLAY with both baseline and feature executables  
+   Verify all checkpoint/restart files between baseline and feature experiments are identical
+3. 1-day zero-increment REPLAY with feature executable  
+   Verify all checkpoint/restart files between baseline and feature experiments are identical
+4. Run regress script (regress/gcm_regress.j)  
+   Verify "success" status from regress job
+
 ## Step 3. Create a PR and check that there are no merge conflicts.
-   1. If there are merge conflicts, fix them on the feature branch and repeat 2.2, 3.2, and 4 until there are none.
+   1. If there are merge conflicts, fix them on the feature branch and repeat step 2.
    2. Push your feature branch to github if you have not already.
    3. Create the PR and start the subject with:
    > Fixes #xxx
+   4. Add the "0-diff" label to your PR
 
-## Step 5. Add the label "0-diff" in the PR
-(probably should include a screen shot here)
 
 Note: _The head of the develop branch may have changed by the time the gatekeepers get to your PR.    Usually this will not affect zero-diff changes, but they may ask you to merge the latest develop into your feature branch and repeat the verification steps above._
 
