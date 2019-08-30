@@ -31,8 +31,9 @@ If there are conflicts, you need to resolve them and commit. (See ???)
    1. baseline
    2. evaluation version
 ## Step 4. Verify results are identical
-```script
-cdo <baseline-exp>/scratch/...   <feature-exp>/scratch/...
+
+```diff
+- cdo <baseline-exp>/scratch/...   <feature-exp>/scratch/...
 ```
 ## Step 3. Create a PR and check that there are no merge conflicts.
    1. If there are merge conflicts, fix them on the feature branch and repeat 2.2, 3.2, and 4 until there are none.
