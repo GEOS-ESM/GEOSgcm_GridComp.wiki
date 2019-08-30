@@ -1,7 +1,7 @@
 # Submitters responsibilities for submitting a PR
 
 ## Step 0. Open an issue
-Assign the issue to the GCM team leader and only proceed with a PR w
+Assign the issue to the GCM team leader and only proceed with a PR when the team leader has approved.   It is anticipated that some features will be delayed over significant periods of time while other priorities are addressed in the main development stream.
 
 ## Step 1. Update your feature branch from develop
 
