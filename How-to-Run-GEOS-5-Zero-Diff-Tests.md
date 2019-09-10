@@ -1,12 +1,12 @@
 # Running regular replay
-In your AGCM.rc file find and uncomment these lines:
+To run a regular replay from an existing experiment simply uncommented these lines in the AGCM.rc file:
 
 ```
 #   REPLAY_MODE: Regular
 #   REPLAY_FILE: /discover/nobackup/projects/gmao/share/gmao_ops/verification/MERRA2_MEANS/ana/Y%y4/M%m2/MERRA-2.ana.eta.%y4%m2%d2_%h2z.nc4
 ```
 
-This will "replay" to the Merra-2 analysis
+This will "replay" to the MERRA-2 analysis by performing an IAU type procedure. The model will run a predictor loop to produce the background, use the MERRA-2 analysis + background to create an increment, and finally run the corrector loop where the increment is applied. This is repeated for the segment duration
 
 # Running zero-increment replay
 
@@ -21,4 +21,4 @@ In addition the lines uncommented to perform replay you need to need to set thes
    REPLAY_TS: NO    
 ```
 
-This will perform the replay but the increments constructed in the replay procedure will be zero. In principle the results of the run should be identical to the result you obtained from running without replay.
+This will perform the replay but the increments constructed in the replay procedure will be zero since you have told it not to replay to any of the possible variables. In principle the results of the run should be identical to the result you obtained from running without replay since you are adding "0" increments during the corrector loop.
