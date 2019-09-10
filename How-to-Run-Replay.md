@@ -8,7 +8,7 @@ In your AGCM.rc file find and uncomment these lines:
 
 This will "replay" to the Merra-2 analysis
 
-#Running zero-increment replay
+# Running zero-increment replay
 
 In addition the lines uncommented to perform replay you need to need to set these lines in the AGCM.rc:
 ```
