@@ -28,7 +28,7 @@ If there are conflicts, you need to resolve them and commit. (See ???)
 
 ## Step 2. Verify zero-diff nature
 
-Perform the following sequence of tests.   If a test fails, do not waste resources on subsequent tests until the issue is addressed. For more details on how to run these tests see this page https://github.com/GEOS-ESM/GEOSgcm_GridComp/wiki/How-to-Run-Replay
+Perform the following sequence of tests.   If a test fails, do not waste resources on subsequent tests until the issue is addressed. For more details on how to run these tests see this page: https://github.com/GEOS-ESM/GEOSgcm_GridComp/wiki/How-to-Run-GEOS-5-Zero-Diff-Tests
 
 1. 1-day free run (AMIP) with both baseline and feature executables  
    Verify all checkpoint/restart files between baseline and feature experiments are identical
