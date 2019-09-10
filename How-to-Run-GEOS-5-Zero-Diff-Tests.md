@@ -10,7 +10,7 @@ This will "replay" to the MERRA-2 analysis by performing an IAU type procedure. 
 
 # Running zero-increment replay
 
-In addition the lines uncommented to perform replay you need to need to set these lines in the AGCM.rc:
+In addition to the lines uncommented to perform replay, you need to need to set these lines in the AGCM.rc:
 ```
    REPLAY_P:  NO   
    REPLAY_U:  NO    
