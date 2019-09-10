@@ -1,5 +1,5 @@
 # Running regular replay
-## In your AGCM.rc file find and uncomment these lines:
+In your AGCM.rc file find and uncomment these lines:
 
 ```
 #   REPLAY_MODE: Regular
@@ -10,7 +10,7 @@ This will "replay" to the Merra-2 analysis
 
 #Running zero-increment replay
 
-## In addition the lines uncommented to perform replay you need to need to set these lines in the AGCM.rc:
+In addition the lines uncommented to perform replay you need to need to set these lines in the AGCM.rc:
 ```
    REPLAY_P:  NO   
    REPLAY_U:  NO    
