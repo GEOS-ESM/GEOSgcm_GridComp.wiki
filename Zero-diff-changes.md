@@ -31,11 +31,11 @@ If there are conflicts, you need to resolve them and commit. (See ???)
 Perform the following sequence of tests.   If a test fails, do not waste resources on subsequent tests until the issue is addressed. For more details on how to run these tests see this page: https://github.com/GEOS-ESM/GEOSgcm_GridComp/wiki/How-to-Run-GEOS-Zero-Diff-Tests
 
 1. 1-day free run (AMIP) with both baseline and feature executables  
-   Verify all checkpoint/restart files between baseline and feature experiments are identical
+   Verify all checkpoint/restart files between baseline and feature experiments are identical.
 2. 1-day REPLAY with both baseline and feature executables  
-   Verify all checkpoint/restart files between baseline and feature experiments are identical
+   Verify all checkpoint/restart files between baseline and feature experiments are identical.
 3. 1-day zero-increment REPLAY with feature executable  
-   Verify all checkpoint/restart files between baseline and feature experiments are identical
+   Verify all checkpoint/restart files between baseline and feature experiments are identical. This should also be identical to the runs in step 1.
 4. Run regress script (regress/gcm_regress.j)  
    Verify "success" status from regress job
 
