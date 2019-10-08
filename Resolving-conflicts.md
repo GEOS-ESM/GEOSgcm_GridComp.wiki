@@ -13,7 +13,7 @@ git checkout -b feature/X
 
 git merge develop
 
-**At this point the merge will fail because of the conflicts. You need to now manually fix the conflicts. If you do git status, you will see git indicates some file(s) have not been added. You need to hand edit those files, they will have the conflicting code in the chevron'ed blocks. Take the changes you want, save, then git add the conflicting file(s). Git commit to complete the merge**
+**At this point the merge will fail because of the conflicts. You need to manually fix the conflicts. If you do git status, you will see git indicates some file(s) have not been added. You need to hand edit those files, they will have the conflicting code in chevron'ed blocks. Eliminate all the conflicting blocks by taking the changes you want, save, then git add the conflicting file(s). Git commit to complete the merge**
 
 Step 2: Merge the changes and 
 update on GitHub.
