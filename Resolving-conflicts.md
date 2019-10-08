@@ -19,3 +19,11 @@ git checkout develop
 git merge --no-ff feature/X
 
 git push origin develop
+
+**Notice you can't do this last step because develop is a protected branch. At this point you need to create a new branch and create a pull request with that.**
+
+So instead
+
+git checkout -b feature/hand_merge_X
+
+push this to git and issue a pull request for this branch.
