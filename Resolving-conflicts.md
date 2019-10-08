@@ -30,4 +30,4 @@ So instead
 
 git checkout -b feature/hand_merge_X
 
-push this to git and issue a pull request for this branch.
+push this to git and issue a pull request from this new branch to develop.
