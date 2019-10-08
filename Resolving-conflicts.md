@@ -1,7 +1,9 @@
 Sometimes when you do a pull request you will get a "This branch has conflicts that must be resolved" error. In order to merge this pull request you must do a series of steps on the command line. Sometimes it will tell you what to do but sometimes it does not. 
-Suppose we want to merge branch feature/X into develop but it says there are conflicts. Here is what you do. If you could see the instructions it would say this:
+Suppose we want to merge branch feature/X into develop but it says there are conflicts. 
 
-**Before fore you do this you must make sure develop is up to date. Checkout the develop branch and do a git pull. If you don't do this you will probably end up still not being able to merge! Better yet, just clone the repository fresh do this!**
+**Before fore you go on, you must make sure develop is up to date. Checkout the develop branch and do a git pull. If you don't do this you will probably end up still not being able to merge! Better yet, just clone the repository fresh do this!**
+
+Here is what you do. If you could see the instructions it would say this:
 
 Step 1: From your project repository, bring in the changes and test.
 
