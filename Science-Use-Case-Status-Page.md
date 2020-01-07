@@ -4,9 +4,9 @@ See [releases](https://github.com/GEOS-ESM/GEOSgcm/releases) for information abo
 
 ## v10.3.6
 
-- *CTM*
-- *CCM*
-- *S2S*
+- *CTM* ???
+- *CCM* ???
+- *S2S* ???
 
 
 ## v10.3.5
