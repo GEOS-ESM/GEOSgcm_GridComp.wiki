@@ -1,9 +1,14 @@
 # Running regular replay
-To run a regular replay from an existing experiment simply uncommented these lines in the AGCM.rc file:
+To run a regular replay from an existing experiment simply uncomment (remove the `#M2`) these lines in the AGCM.rc file:
 
 ```
-#   REPLAY_MODE: Regular
-#   REPLAY_FILE: /discover/nobackup/projects/gmao/share/gmao_ops/verification/MERRA2_MEANS/ana/Y%y4/M%m2/MERRA-2.ana.eta.%y4%m2%d2_%h2z.nc4
+# Typical MERRA-2 Regular REPLAY Configuration
+# --------------------------------------------
+#M2 REPLAY_ANA_EXPID:   MERRA-2
+#M2 REPLAY_ANA_LOCATION: /discover/nobackup/projects/gmao/share/gmao_ops/verification/MERRA-2
+#M2 REPLAY_MODE: Regular
+#M2 REPLAY_FILE: ana/Y%y4/M%m2/MERRA-2.ana.eta.%y4%m2%d2_%h2z.nc4
+# -----------------------------------------------------------------
 ```
 
 This will "replay" to the MERRA-2 analysis by performing an IAU type procedure. The model will run a predictor loop to produce the background, use the MERRA-2 analysis + background to create an increment, and finally run the corrector loop where the increment is applied. This is repeated for the segment duration
