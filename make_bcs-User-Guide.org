@@ -27,6 +27,9 @@ Build the model and create a link to the install/bin directory from the working 
 
 #+BEGIN_QUOTE
 This is my quote block. Quote something nice here, otherwise there is no point in quoting.
+#+BEGIN_QUOTE
+Quote within
+#+BEGIN_QUOTE
 #+END_QUOTE                                                          
 *** (2) Select the choice of Land BCs version  to use:
       where:  F25  -- Fortuna-2_5
