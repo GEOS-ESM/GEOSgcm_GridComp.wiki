@@ -41,7 +41,7 @@ where:
 
               (OR If you want to use the latest under development version of land BCs, press ENTER.)
 #+END_QUOTE                                                          
-
+#+END_QUOTE           
 
 
 Enter the Ocean Resolution Code(s) to build:
