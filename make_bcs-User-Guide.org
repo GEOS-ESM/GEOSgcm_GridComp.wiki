@@ -28,12 +28,12 @@ Build the model and create a link to the install/bin directory from the working 
 #+BEGIN_QUOTE
 where:
 #+BEGIN_QUOTE
-1              F25  -- Fortuna-2_5
-2              GM4  -- /discover/nobackup/ltakacs/bcs/Ganymed-4_0/
-3              ICA  -- /discover/nobackup/ltakacs/bcs/Icarus/
-4              NL3  -- /discover/nobackup/ltakacs/bcs/Icarus-NLv3/
-5              NL4  -- /discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
-6              NL4p -- /discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4p/
+* F25  -- Fortuna-2_5
+* GM4  -- /discover/nobackup/ltakacs/bcs/Ganymed-4_0/
+* ICA  -- /discover/nobackup/ltakacs/bcs/Icarus/
+* NL3  -- /discover/nobackup/ltakacs/bcs/Icarus-NLv3/
+* NL4  -- /discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
+* NL4p -- /discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4p/
               parameter configuration and ancillary data.
                NOTE: Due to compiler differences, code improvements and bug fixes that have taken place since above
                      archived BCs were created, current source codes cannot reproduce identical BCs to them.
