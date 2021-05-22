@@ -1,1 +1,19 @@
 make_bcs script is good to create surface tiles and surface boundary condition model input files.
+
+Enter the Atmospheric Horizontal Resolution Code(s) to build:
+----------------------------------------------------------------------------------------------
+     Lat/Lon                     Cubed-Sphere                  EASE (land-only)
+----------------------------------------------------------------------------------------------
+   b --  2  deg                c48  --  2   deg           m1  --  1km EASEv2 Grid
+   c --  1  deg                c90  --  1   deg           m2  --  3km EASEv2 Grid
+                                                          m9  --  9km EASEv2 Grid
+                                                          m36 -- 36km EASEv2 Grid
+                                                          m25 -- 25km EASEv1 Grid
+   d -- 1/2 deg                c180 -- 1/2  deg (56-km)
+   e -- 1/4 deg (35-km)        c360 -- 1/4  deg (28-km)
+                               c720 -- 1/8  deg (14-km)
+                               c1000 - 1/10 deg (10-km)
+                               c1440 - 1/16 deg ( 7-km)
+                               c2880 - 1/32 deg ( 3-km)
+                               c3072 - 1/32 deg ( 3-km)
+                               c5760 - 1/64 deg (1.5-km)
