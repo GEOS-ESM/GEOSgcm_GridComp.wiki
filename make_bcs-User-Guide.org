@@ -39,8 +39,8 @@ equivalent parameter configuration and ancillary data.
 
 /NOTE: Due to compiler differences, code improvements and bug fixes that have taken place since above/
 /archived BCs were created, some parameter files produced by the current source codes may differ with/
-/those in archived BCs. Nevertheless, the impact of those difference on science is insignificant and/
-/the parameter files created by the current source codes can be considered as scientifically to achieved BCs./
+/those in archived BCs. Nevertheless, the impact of those differences on science is insignificant and/
+/the parameter files produced by current source codes can be considered as scientifically equivalence of achieved BCs./
 
 *** (3) Enter the Ocean Resolution Code to build (unless a land-only EASE grid was selected for Q1):
 | where:  | *O1* --   Low-Resolution Reynolds 1   deg (Lon/Lat Data-Ocean:  360x180 )|
