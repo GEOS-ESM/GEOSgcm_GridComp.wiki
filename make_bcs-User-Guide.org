@@ -6,7 +6,7 @@ The script creates surface tiles, surface boundary condition data fields (both f
 
 Build the model and create a link to the install/bin directory from the working directory. Enter the command bin/make_bcs to run the script. The script will ask below questions with available options to select from.
 
-*** 1) Enter the Atmospheric Horizontal Resolution Code to build:
+*** (1) Enter the Atmospheric Horizontal Resolution Code to build:
 
 |Lat/Lon|Cubed-Sphere|EASE (land-only)|
 |---+---+-----|
@@ -24,17 +24,7 @@ Build the model and create a link to the install/bin directory from the working 
 || *c3072* - 1/32 deg ( 3-km)||
 || *c5760* - 1/64 deg (1.5-km)||
                                                            
-                                                           
-                   
-           
-                               
-                               
-                               
-                               
-                               
-                               
-
-Select the choice of Land BCs version  to use:
+*** (2) Select the choice of Land BCs version  to use:
       where:  F25  -- Fortuna-2_5
               GM4  -- /discover/nobackup/ltakacs/bcs/Ganymed-4_0/
               ICA  -- /discover/nobackup/ltakacs/bcs/Icarus/
