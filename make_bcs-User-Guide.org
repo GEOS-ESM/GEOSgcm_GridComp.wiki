@@ -35,11 +35,13 @@ Build the model and create a link to the install/bin directory from the working 
 
 equivalent parameter configuration and ancillary data.
 
+(OR press ENTER if you want to use the latest under 'develop' version of land BCs.)
+
 /NOTE: Due to compiler differences, code improvements and bug fixes that have taken place since above/
 /archived BCs were created, current source codes cannot reproduce identical BCs to them./
-/Nevertheless the impact of those differences on science is insignificant and science should match/
+/Nevertheless the impact of those differences on science is insignificant and science should match./
 
-(OR If you want to use the latest under development version of land BCs, press ENTER.)
+
          
 
 
