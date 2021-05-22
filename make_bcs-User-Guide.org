@@ -23,7 +23,11 @@ Build the model and create a link to the install/bin directory from the working 
 || *c2880* - 1/32 deg ( 3-km)||
 || *c3072* - 1/32 deg ( 3-km)||
 || *c5760* - 1/64 deg (1.5-km)||
-                                                           
+ 
+
+#+BEGIN_QUOTE
+This is my quote block. Quote something nice here, otherwise there is no point in quoting.
+#+END_QUOTE                                                          
 *** (2) Select the choice of Land BCs version  to use:
       where:  F25  -- Fortuna-2_5
               GM4  -- /discover/nobackup/ltakacs/bcs/Ganymed-4_0/
