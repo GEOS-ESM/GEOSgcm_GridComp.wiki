@@ -27,11 +27,11 @@ Build the model and create a link to the install/bin directory from the working 
 *** (2) Select the choice of Land BCs version  to use:
 Select 
 1. *F25*  for Fortuna-2_5
-1. *GM4*  for \/discover/nobackup/ltakacs/bcs/Ganymed-4_0/
-1. *ICA*  for \/discover/nobackup/ltakacs/bcs/Icarus/
-1. *NL3*  for \/discover/nobackup/ltakacs/bcs/Icarus-NLv3/
-1. *NL4*  for \/discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
-1. *NL4p* for \/discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4p/
+1. *GM4*  for discover/nobackup/ltakacs/bcs/Ganymed-4_0/
+1. *ICA*  for discover/nobackup/ltakacs/bcs/Icarus/
+1. *NL3*  for discover/nobackup/ltakacs/bcs/Icarus-NLv3/
+1. *NL4*  for discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
+1. *NL4p* for discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4p/
 
 equivalent parameter configuration and ancillary data.
 
