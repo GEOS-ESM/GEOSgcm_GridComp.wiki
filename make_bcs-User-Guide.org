@@ -52,8 +52,8 @@ equivalent parameter configuration and ancillary data.
 || *T4* --  High-Resolution Tripolar 1/4 deg (MOM-Tripolar-Ocean: 1440x1080)|
 || *CS* --  Cubed-Sphere Ocean               (Cubed-Sphere Data-Ocean      )|
 
-Select the MOM Grid version to use:
-      where:  m5 --   MOM5 Grid
-              m6 --   MOM6 Grid
+*3a Select the MOM Grid version to use (if a Tripolar grid was selected for Q3:)*
+|where:| *m5* --   MOM5 Grid|
+|| *m6* --   MOM6 Grid|
 
-select group: [g0624]
+*** (4)select group: 
