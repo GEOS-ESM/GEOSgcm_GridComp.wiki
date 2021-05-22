@@ -38,7 +38,7 @@ equivalent parameter configuration and ancillary data.
 (OR press ENTER if you want to use the latest /*develop*/ version of land BCs.)
 
 /NOTE: Due to compiler differences, code improvements and bug fixes that have taken place since above/
-/archived BCs were created, some parameter files produced by the current source codes may differ with/
+/archived BCs were created, some parameter files produced by current source codes may differ with/
 /those in archived BCs. Nevertheless, the impact of those differences on science is insignificant and/
 /the parameter files produced by current source codes can be considered as scientifically equivalence of achieved BCs./
 
