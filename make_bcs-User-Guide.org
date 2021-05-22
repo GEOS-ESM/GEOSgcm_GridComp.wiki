@@ -60,7 +60,7 @@ equivalent parameter configuration and ancillary data.
 
 Once you entered the sponsor ID on discover, the script will submit a job. For most grid resolutions, a job typically takes about 3-4 hours.
  
-You can submit as many as jobs one after other as needed. 
+You can submit as many as jobs, one after the other, as needed. 
 
 You are forewarned that due to NCCS memory and time allocation limits very very high resolution grids, for e.g. 1km EASE grid (with 129 million land tiles), it is possible that the SLURM job would fail. 
 
