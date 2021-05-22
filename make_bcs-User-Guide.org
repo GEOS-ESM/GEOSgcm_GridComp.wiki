@@ -1,5 +1,5 @@
 * OVERVIEW
-make_bcs utility is a GEOS pre-processor whose source codes reside at GEOSagcm_GridComp/GEOSphysics_GridComp/GEOSsurface_GridComp/Utils/Raster.
+make_bcs utility is a GEOS pre-processor whose source codes reside at: GEOSagcm_GridComp/GEOSphysics_GridComp/GEOSsurface_GridComp/Utils/Raster.
 The script creates surface tiles, surface boundary condition data fields (both fixed and time varying parameters) and writes out all model input files.
 
 * PROCEDURE
