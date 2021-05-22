@@ -64,4 +64,4 @@ You can submit as many jobs as needed one after the other.
 
 You are forewarned that due to NCCS memory and time allocation limits very very high resolution grids, for e.g. 1km EASE grid (with 129 million land tiles), it is possible that the SLURM job would fail. 
 
-Please contact the land group if the job failed or run into a problem.
+Please contact the land group in the event of a SLURM job failure or any questions.
