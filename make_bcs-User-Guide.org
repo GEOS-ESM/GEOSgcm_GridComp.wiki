@@ -40,7 +40,6 @@ where:
                      Nevertheless the impact of those differences on science is insignificant and science should match.
 
               (OR If you want to use the latest under development version of land BCs, press ENTER.)
-#+BEGIN_QUOTE
 #+END_QUOTE                                                          
 
 
