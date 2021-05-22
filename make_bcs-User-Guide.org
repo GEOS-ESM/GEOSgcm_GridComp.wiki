@@ -24,15 +24,11 @@ Build the model and create a link to the install/bin directory from the working 
 || *c3072* - 1/32 deg ( 3-km)||
 || *c5760* - 1/64 deg (1.5-km)||
  
-
-#+BEGIN_QUOTE
-This is my quote block. Quote something nice here, otherwise there is no point in quoting.
-#+BEGIN_QUOTE
-Quote within
-#+BEGIN_QUOTE
-#+END_QUOTE                                                          
 *** (2) Select the choice of Land BCs version  to use:
-      where:  F25  -- Fortuna-2_5
+#+BEGIN_QUOTE
+where:
+#+BEGIN_QUOTE
+              F25  -- Fortuna-2_5
               GM4  -- /discover/nobackup/ltakacs/bcs/Ganymed-4_0/
               ICA  -- /discover/nobackup/ltakacs/bcs/Icarus/
               NL3  -- /discover/nobackup/ltakacs/bcs/Icarus-NLv3/
@@ -44,6 +40,10 @@ Quote within
                      Nevertheless the impact of those differences on science is insignificant and science should match.
 
               (OR If you want to use the latest under development version of land BCs, press ENTER.)
+#+BEGIN_QUOTE
+#+END_QUOTE                                                          
+
+
 
 Enter the Ocean Resolution Code(s) to build:
       where:  O1 --   Low-Resolution Reynolds 1   deg (Lon/Lat Data-Ocean:  360x180 )
