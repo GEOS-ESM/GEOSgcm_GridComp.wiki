@@ -25,9 +25,7 @@ Build the model and create a link to the install/bin directory from the working 
 || *c5760* - 1/64 deg (1.5-km)||
  
 *** (2) Select the choice of Land BCs version  to use:
-#+BEGIN_QUOTE
-where:
-#+BEGIN_QUOTE
+
 1. *F25*  -- Fortuna-2_5
 1. *GM4*  -- /discover/nobackup/ltakacs/bcs/Ganymed-4_0/
 1. *ICA*  -- /discover/nobackup/ltakacs/bcs/Icarus/
@@ -40,8 +38,7 @@ where:
                      Nevertheless the impact of those differences on science is insignificant and science should match.
 
               (OR If you want to use the latest under development version of land BCs, press ENTER.)
-#+END_QUOTE                                                          
-#+END_QUOTE           
+         
 
 
 Enter the Ocean Resolution Code(s) to build:
