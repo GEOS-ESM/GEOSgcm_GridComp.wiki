@@ -1,26 +1,30 @@
-make_bcs script is good to create surface tiles and surface boundary condition model input files.
+* OVERVIEW
+make_bcs utility is a GEOS pre-processor whose source codes reside at GEOSagcm_GridComp/GEOSphysics_GridComp/GEOSsurface_GridComp/Utils/Raster.
+The script creates surface tiles, surface boundary condition data fields (both fixed and time varying parameters) and writes out all model input files.
 
-Enter the Atmospheric Horizontal Resolution Code(s) to build:
+* PROCEDURE
 
+Build the model and create a link to the install/bin directory from the working directory. Enter the command bin/make_bcs to run the script. The script will ask few questions with available options to select from.
 
-Org-mode supports simple tables (tables with equal number of cells in each row). To create a simple table, just separate the contents of each cell with a | character. For example,
+*** 1) Enter the Atmospheric Horizontal Resolution Code to build:
 
 |Lat/Lon|Cubed-Sphere|EASE (land-only)|
-|four|five|six|
-
-will appear as a table with two rows and three columns. Additionally,
-
-|one|two|three|
 |---+---+-----|
-|four|five|six|
-    b --  2  deg                c48  --  2   deg           m1  --  1km EASEv2 Grid
-    c --  1  deg                c90  --  1   deg           m2  --  3km EASEv2 Grid
-                                                           m9  --  9km EASEv2 Grid
-                                                           m36 -- 36km EASEv2 Grid
-                                                           m25 -- 25km EASEv1 Grid
-   d -- 1/2 deg                c180 -- 1/2  deg (56-km)
-   e -- 1/4 deg (35-km)        c360 -- 1/4  deg (28-km)
-                               c720 -- 1/8  deg (14-km)
+|b --  2  deg|c48  --  2   deg|m1  --  1km EASEv2 Grid|
+|c --  1  deg|c90  --  1   deg|m2  --  3km EASEv2 Grid|
+|d -- 1/2 deg|c180 -- 1/2  deg (56-km)| m9  --  9km EASEv2 Grid|
+|e -- 1/4 deg (35-km)|c360 -- 1/4  deg (28-km)|m36 -- 36km EASEv2 Grid|
+||c720 -- 1/8  deg (14-km)|m25 -- 25km EASEv1 Grid|
+|||
+|||
+|||
+|||
+|||
+                                                           
+                                                           
+                   
+           
+                               
                                c1000 - 1/10 deg (10-km)
                                c1440 - 1/16 deg ( 7-km)
                                c2880 - 1/32 deg ( 3-km)
