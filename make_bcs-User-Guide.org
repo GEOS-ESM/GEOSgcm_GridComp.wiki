@@ -56,6 +56,9 @@ equivalent parameter configuration and ancillary data.
 |where:| *m5* --   MOM5 Grid|
 || *m6* --   MOM6 Grid|
 
-*** (4)select group: 
+*** (4) Select group: 
 
-The script will submit a job.
+Once you entered the sponsor ID on discover, the script will submit a job. For most grid resolutions, the job typically takes about 3-4 hours. 
+You can submit as many as jobs one after other as needed. You are forewarned that due to NCCS memory and time allocation limits very very high resolution grids, for e.g. 1km EASE grid (with 129 million land tiles), it is possible that the SLURM job would fail. 
+
+Please contact the land group if you run in to a problem.
