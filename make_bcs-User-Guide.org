@@ -44,13 +44,13 @@ equivalent parameter configuration and ancillary data.
 
 *** (3) Enter the Ocean Resolution Code to build (unless a land-only EASE grid was selected for Q1):
 | where:  |O1 --   Low-Resolution Reynolds 1   deg (Lon/Lat Data-Ocean:  360x180 )|
-||O2 --   Med-Resolution Reynolds 1/4 deg (Lon/Lat Data-Ocean: 1440x720 )|
-||O3 --  High-Resolution    OSTIA 1/8 deg (Lon/Lat Data-Ocean: 2880x1440)|
-||T1 --   Low-Resolution Tripolar 3   deg (MOM-Tripolar-Ocean:  120x65  )|
-||T2 --   Med-Resolution Tripolar 1   deg (MOM-Tripolar-Ocean:  360x200 )|
-||T3 --  High-Resolution Tripolar 1/2 deg (MOM-Tripolar-Ocean:  720x410 )|
-||T4 --  High-Resolution Tripolar 1/4 deg (MOM-Tripolar-Ocean: 1440x1080)|
-||CS --  Cubed-Sphere Ocean               (Cubed-Sphere Data-Ocean      )|
+|| *O2* --   Med-Resolution Reynolds 1/4 deg (Lon/Lat Data-Ocean: 1440x720 )|
+|| *O3* --  High-Resolution    OSTIA 1/8 deg (Lon/Lat Data-Ocean: 2880x1440)|
+|| *T1* --   Low-Resolution Tripolar 3   deg (MOM-Tripolar-Ocean:  120x65  )|
+|| *T2* --   Med-Resolution Tripolar 1   deg (MOM-Tripolar-Ocean:  360x200 )|
+|| *T3* --  High-Resolution Tripolar 1/2 deg (MOM-Tripolar-Ocean:  720x410 )|
+|| *T4* --  High-Resolution Tripolar 1/4 deg (MOM-Tripolar-Ocean: 1440x1080)|
+|| *CS* --  Cubed-Sphere Ocean               (Cubed-Sphere Data-Ocean      )|
 
 Select the MOM Grid version to use:
       where:  m5 --   MOM5 Grid
