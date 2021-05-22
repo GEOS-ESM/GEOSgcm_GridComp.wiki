@@ -27,16 +27,17 @@ Build the model and create a link to the install/bin directory from the working 
 *** (2) Select the choice of Land BCs version  to use:
 
 1. *F25*  -- Fortuna-2_5
-1. *GM4*  -- /discover/nobackup/ltakacs/bcs/Ganymed-4_0/
-1. *ICA*  -- /discover/nobackup/ltakacs/bcs/Icarus/
-1. *NL3*  -- /discover/nobackup/ltakacs/bcs/Icarus-NLv3/
-1. *NL4*  -- /discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
-1. *NL4p* -- /discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4p/
+1. *GM4*  -- //discover/nobackup/ltakacs/bcs/Ganymed-4_0/
+1. *ICA*  -- //discover/nobackup/ltakacs/bcs/Icarus/
+1. *NL3*  -- //discover/nobackup/ltakacs/bcs/Icarus-NLv3/
+1. *NL4*  -- //discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
+1. *NL4p* -- //discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4p/
 
 equivalent parameter configuration and ancillary data.
-NOTE: Due to compiler differences, code improvements and bug fixes that have taken place since above
-archived BCs were created, current source codes cannot reproduce identical BCs to them.
-Nevertheless the impact of those differences on science is insignificant and science should match
+
+/NOTE: Due to compiler differences, code improvements and bug fixes that have taken place since above/
+/archived BCs were created, current source codes cannot reproduce identical BCs to them./
+/Nevertheless the impact of those differences on science is insignificant and science should match/
 
 (OR If you want to use the latest under development version of land BCs, press ENTER.)
          
