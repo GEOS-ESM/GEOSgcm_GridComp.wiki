@@ -79,8 +79,8 @@ bin/make_bcs noland
 Constructed land parameter files are moved to the LAND directories and organized based on the atmospheric grid resolution. Then, we create links to land parameter files from each BCSDIR.
 
 *** Estimated time to construct to a full BCSDIR
-1. Number of man-hours : 0.5 to submit all jobs
-2. wall-time : less than 24 hours with running multiple jobs on discover.
+1. Number of man-hours : 0.5h to submit all jobs
+2. Wall-time : less than 24 hours with multiple jobs running on discover.
 
 |Icarus-NLv3_MERRA-2|||
 |   |CF0090x6C_DE1440xPE0720||
