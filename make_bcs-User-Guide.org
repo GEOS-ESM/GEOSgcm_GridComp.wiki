@@ -66,7 +66,7 @@ You can submit as many jobs as needed one after the other.
 
 Due to NCCS memory and time allocation limits, it is possible for the SLURM job to fail for very-very high resolution grids like 1km EASE grid that has 129 million land tiles. 
 
-Please contact the land group in the event of a SLURM job failure or if you have any other question.
+Please contact the land group in the event of a SLURM job failure or if you have any other questions.
 
 * HOW TO CONSTRUCT A GEOS-ESM BCSDIR
 The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the structure of a typical GEOS-ESM BCSDIR. There are 6 sub-directories at the root level of a BCSDIR: (i) land-only _EASE, (ii) _MERRA-2, (iii) _Reynolds, (iv) _Ostia, (v) _Tripolar, (vi) LAND. 
