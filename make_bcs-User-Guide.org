@@ -79,7 +79,7 @@ bin/make_bcs noland
 
 Constructed land parameter files are moved and organized into sub-directories based on the atmospheric grid resolution under LAND. Then, those files in LAND are linked from all ocean grid resolutions that share the same atmospheric grid.
 
-*** Estimated time to construct to a complete BCSDIR
+*** Estimated time to construct a complete BCSDIR
 1. Number of man-hours : 0.5h to submit all jobs
 2. Wall-time : less than 24 hours with multiple jobs running on discover.
 
