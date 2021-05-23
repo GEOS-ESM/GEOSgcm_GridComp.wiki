@@ -75,7 +75,7 @@ MERRA-2, Reynolds, and Ostia are AMIP ocean grids while Tripolar is for the coup
 
 In order to save time, once a set of land parameter files has been derived for a particular atmospheric grid with any ocean grid, we use noland argument of make_bcs when we run make_bcs on the remaining ocean grids with same the atmospheric grid combination.
 
-bin/make_bcs noland
+/bin/make_bcs noland/
 
 Constructed land parameter files are moved and organized into sub-directories based on the atmospheric grid resolution under LAND. Then, those files in LAND are linked from all ocean grid resolutions that share the same atmospheric grid.
 
