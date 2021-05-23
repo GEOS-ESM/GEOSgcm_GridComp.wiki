@@ -77,7 +77,7 @@ In order to save time and space, once a set of land parameter files has been der
 
 /bin/make_bcs noland/
 
-Constructed land parameter files are then moved and organized into sub-directories based on the atmospheric grid resolution under LAND. Those files in LAND are linked from all ocean grid resolutions that share the same atmospheric grid.
+Constructed land parameter files are then moved to LAND and organized into sub-directories based on atmospheric grid resolutions. Those files in LAND are linked from all ocean grid resolutions that share the same atmospheric grid.
 
 |Icarus-NLv3_MERRA-2|||
 |   |CF0090x6C_DE1440xPE0720||
