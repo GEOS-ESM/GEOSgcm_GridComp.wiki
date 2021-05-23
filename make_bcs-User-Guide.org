@@ -26,7 +26,7 @@ Build the model and create a link to the install/bin directory from the working 
 || *c3072* - 1/32 deg ( 3-km)||
 || *c5760* - 1/64 deg (1.5-km)||
  
-*** (2) Select the choice of Land BCs version  to use:
+*** (2) Select the Land BCs version  to use:
 Select 
 1. *F25*  for Fortuna-2_5
 1. *GM4*  for discover/nobackup/ltakacs/bcs/Ganymed-4_0/
