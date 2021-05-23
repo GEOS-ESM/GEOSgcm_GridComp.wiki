@@ -67,3 +67,60 @@ You can submit as many jobs as needed one after the other.
 Due to NCCS memory and time allocation limits, it is possible for the SLURM job to fail for very-very high resolution grids like 1km EASE grid that has 129 million land tiles. 
 
 Please contact the land group in the event of a SLURM job failure or if you have any other question.
+
+* HOW TO CONSTRUCT A GEOS-ESM BCSDIR
+
+|-- Icarus-NLv3_MERRA-2
+|   |-- CF0090x6C_DE1440xPE0720
+|   |   | --clsm
+|   |   | --green_clim_90x540.data
+|   |   | --irrigation_90x540.dat
+|   |   | --lai_clim_90x540.data
+|   |   | --lnfm_clim_90x540.data
+|   |   | --ndvi_clim_90x540.data
+|   |   | --nirdf_90x540.dat
+|   |   | --vegdyn_90x540.dat
+|   |   | --visdf_90x540.dat
+|-- Icarus-NLv3_Ostia
+|   |-- CF0090x6C_CF0090x6C
+|   |   | --clsm
+|   |   | --green_clim_90x540.data
+|   |   | --irrigation_90x540.dat
+|   |   | --lai_clim_90x540.data
+|   |   | --lnfm_clim_90x540.data
+|   |   | --ndvi_clim_90x540.data
+|   |   | --nirdf_90x540.dat
+|   |   | --vegdyn_90x540.dat
+|   |   | --visdf_90x540.dat
+|   |-- CF0090x6C_DE2880xPE1440
+|   |   | --clsm
+|   |   | --green_clim_90x540.data
+|   |   | --irrigation_90x540.dat
+|   |   | --lai_clim_90x540.data
+|   |   | --lnfm_clim_90x540.data
+|   |   | --ndvi_clim_90x540.data
+|   |   | --nirdf_90x540.dat
+|   |   | --vegdyn_90x540.dat
+|   |   | --visdf_90x540.dat
+|-- Icarus-NLv3_Tripolar
+|   |-- CF0090x6C_TM0360xTM0200
+|   |   | --clsm
+|   |   | --green_clim_90x540.data
+|   |   | --irrigation_90x540.dat
+|   |   | --lai_clim_90x540.data
+|   |   | --lnfm_clim_90x540.data
+|   |   | --ndvi_clim_90x540.data
+|   |   | --nirdf_90x540.dat
+|   |   | --vegdyn_90x540.dat
+|   |   | --visdf_90x540.dat
+|-- Icarus-NLv3_Reynolds
+|   |-- CF0090x6C_DE0360xPE0180
+|   |   | --clsm
+|   |   | --green_clim_90x540.data
+|   |   | --irrigation_90x540.dat
+|   |   | --lai_clim_90x540.data
+|   |   | --lnfm_clim_90x540.data
+|   |   | --ndvi_clim_90x540.data
+|   |   | --nirdf_90x540.dat
+|   |   | --vegdyn_90x540.dat
+|   |   | --visdf_90x540.dat
