@@ -71,8 +71,8 @@ Please contact the land group in the event of a SLURM job failure or if you have
 * HOW TO CONSTRUCT A GEOS-ESM BCSDIR
 The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the structure of a typical GEOS-ESM BCSDIR.
 
-|-- Icarus-NLv3_MERRA-2||
-|   |-- CF0090x6C_DE1440xPE0720|
+|-- Icarus-NLv3_MERRA-2|||
+|   |-- CF0090x6C_DE1440xPE0720||
 |   |   | --clsm
 |   |   | --green_clim_90x540.data
 |   |   | --irrigation_90x540.dat
@@ -82,8 +82,8 @@ The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the st
 |   |   | --nirdf_90x540.dat
 |   |   | --vegdyn_90x540.dat
 |   |   | --visdf_90x540.dat
-|-- Icarus-NLv3_Ostia||
-|   |-- CF0090x6C_CF0090x6C|
+|-- Icarus-NLv3_Ostia|||
+|   |-- CF0090x6C_CF0090x6C||
 |   |   | --clsm
 |   |   | --green_clim_90x540.data
 |   |   | --irrigation_90x540.dat
@@ -93,7 +93,7 @@ The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the st
 |   |   | --nirdf_90x540.dat
 |   |   | --vegdyn_90x540.dat
 |   |   | --visdf_90x540.dat
-|   |-- CF0090x6C_DE2880xPE1440|
+|   |-- CF0090x6C_DE2880xPE1440||
 |   |   | --clsm
 |   |   | --green_clim_90x540.data
 |   |   | --irrigation_90x540.dat
@@ -103,8 +103,8 @@ The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the st
 |   |   | --nirdf_90x540.dat
 |   |   | --vegdyn_90x540.dat
 |   |   | --visdf_90x540.dat
-|-- Icarus-NLv3_Tripolar||
-|   |-- CF0090x6C_TM0360xTM0200
+|-- Icarus-NLv3_Tripolar|||
+|   |-- CF0090x6C_TM0360xTM0200|
 |   |   | --clsm
 |   |   | --green_clim_90x540.data
 |   |   | --irrigation_90x540.dat
@@ -114,8 +114,8 @@ The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the st
 |   |   | --nirdf_90x540.dat
 |   |   | --vegdyn_90x540.dat
 |   |   | --visdf_90x540.dat
-|-- Icarus-NLv3_Reynolds||
-|   |-- CF0090x6C_DE0360xPE0180|
+|-- Icarus-NLv3_Reynolds|||
+|   |-- CF0090x6C_DE0360xPE0180||
 |   |   | --clsm
 |   |   | --green_clim_90x540.data
 |   |   | --irrigation_90x540.dat
