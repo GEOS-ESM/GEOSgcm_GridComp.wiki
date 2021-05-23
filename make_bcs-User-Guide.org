@@ -79,10 +79,6 @@ In order to save time and space, once a set of land parameter files has been der
 
 Constructed land parameter files are moved and organized into sub-directories based on the atmospheric grid resolution under LAND. Then, those files in LAND are linked from all ocean grid resolutions that share the same atmospheric grid.
 
-*** Estimated time to construct a complete BCSDIR
-1. Number of man-hours : 0.5h to submit all jobs
-2. Wall-time : less than 24 hours with multiple jobs running on discover.
-
 |Icarus-NLv3_MERRA-2|||
 |   |CF0090x6C_DE1440xPE0720||
 |   |   |clsm, green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat
