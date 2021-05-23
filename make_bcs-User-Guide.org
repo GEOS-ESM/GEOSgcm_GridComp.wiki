@@ -69,7 +69,11 @@ Due to NCCS memory and time allocation limits, it is possible for the SLURM job 
 Please contact the land group in the event of a SLURM job failure or if you have any other question.
 
 * HOW TO CONSTRUCT A GEOS-ESM BCSDIR
-The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the structure of a typical GEOS-ESM BCSDIR. There are 5 sub-directories at the root level of a BCSDIR: (i) land-only _EASE, (ii) _MERRA-2, (iii) _Reynolds, (iv) _Ostia, and (v) _Tripolar. MERRA-2, Reynolds, and Ostia are AMIP ocean grids while Tripolar is for the coupled model. For a given atmospheric grid, land-tiles remain identical across all ocean grids. Thus, green_clim_90x540.data, green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat and all files in clsm sub-directory  
+The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the structure of a typical GEOS-ESM BCSDIR. There are 5 sub-directories at the root level of a BCSDIR: (i) land-only _EASE, (ii) _MERRA-2, (iii) _Reynolds, (iv) _Ostia, and (v) _Tripolar. MERRA-2, Reynolds, and Ostia are AMIP ocean grids while Tripolar is for the coupled model. For a given atmospheric grid, land-tiles are identical across all ocean grids. Thus, green_clim_90x540.data, green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat and all files in clsm sub-directory at the 3rd level of the below directory tree example using the CF0090x6C atmospheric grid.
+
+In order to save time, once a set of land parameter file has been derived for a particular atmospheric grid with any ocean grid, we use noland argument with make_bcs when we run make_bcs on all other ocean grid with same atmospheric grid.
+bin/make_bcs noland
+
 
 |Icarus-NLv3_MERRA-2|||
 |   |CF0090x6C_DE1440xPE0720||
