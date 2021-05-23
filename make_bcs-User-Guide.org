@@ -14,9 +14,9 @@ Build the model and create a link to the install/bin directory from the working 
 | *c* --  1  deg| *c24*  --  1   deg| *m2*  --  3km EASEv2 Grid|
 | *d* -- 1/2 deg| *c48* -- 1/2  deg (56-km)| *m9*  --  9km EASEv2 Grid|
 | *e* -- 1/4 deg (35-km)| *90* -- 1/4  deg (28-km)| *m36* -- 36km EASEv2 Grid|
-| *d* -- 1/2 deg| *c180* -- 1/2  deg (56-km)| *m9*  --  9km EASEv2 Grid|
-| *e* -- 1/4 deg (35-km)| *c360* -- 1/4  deg (28-km)| *m36* -- 36km EASEv2 Grid|
-|| *c720* -- 1/8  deg (14-km)| *m25* -- 25km EASEv1 Grid|
+|| *c180* -- 1/2  deg (56-km)| *m25* -- 25km EASEv1 Grid|
+|| *c360* -- 1/4  deg (28-km)||
+|| *c720* -- 1/8  deg (14-km)||
 || *c768* - 1/10 deg (12-km)||
 || *c1000* - 1/10 deg (10-km)||
 || *c1152* - 1/10 deg ( 8-km)||
