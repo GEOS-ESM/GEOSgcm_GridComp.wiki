@@ -10,10 +10,10 @@ Build the model and create a link to the install/bin directory from the working 
 
 |Lat/Lon|Cubed-Sphere|EASE (land-only)|
 |---+---+-----|
-| *b* --  2  deg| *c12*  --  2   deg| *m1*  --  1km EASEv2 Grid|
-| *c* --  1  deg| *c24*  --  1   deg| *m2*  --  3km EASEv2 Grid|
-| *d* -- 1/2 deg| *c48* -- 1/2  deg (56-km)| *m9*  --  9km EASEv2 Grid|
-| *e* -- 1/4 deg (35-km)| *90* -- 1/4  deg (28-km)| *m36* -- 36km EASEv2 Grid|
+| *b* --  2  deg| *c12*  --  ~8   deg| *m1*  --  1km EASEv2 Grid|
+| *c* --  1  deg| *c24*  --  ~4   deg| *m2*  --  3km EASEv2 Grid|
+| *d* -- 1/2 deg| *c48* -- ~2  deg (56-km)| *m9*  --  9km EASEv2 Grid|
+| *e* -- 1/4 deg (35-km)| *c90* -- 1 deg (112-km)| *m36* -- 36km EASEv2 Grid|
 || *c180* -- 1/2  deg (56-km)| *m25* -- 25km EASEv1 Grid|
 || *c360* -- 1/4  deg (28-km)||
 || *c720* -- 1/8  deg (14-km)||
