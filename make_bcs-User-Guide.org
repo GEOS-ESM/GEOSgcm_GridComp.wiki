@@ -54,10 +54,6 @@ equivalent parameter configuration and ancillary data.
 || *T4* --  High-Resolution Tripolar 1/4 deg (MOM-Tripolar-Ocean: 1440x1080)|
 || *CS* --  Cubed-Sphere Ocean               (Cubed-Sphere Data-Ocean      )|
 
-*3a Select the MOM Grid version to use (only if a tripolar grid was selected for Q3):*
-|where:| *m5* --   MOM5 Grid|
-|| *m6* --   MOM6 Grid|
-
 *** (4) Select group: 
 
 Once you entered the sponsor ID on discover, the script will submit a job. A job typically takes about 3-4 hours for most grid resolutions.
@@ -87,9 +83,6 @@ Constructed land parameter files are then moved to LAND and organized into sub-d
 |   |   |clsm, green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat
 |   |CF0090x6C_DE2880xPE1440||
 |   |   | clsm, green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat
-|Icarus-NLv3_Tripolar|||
-|   |CF0090x6C_TM0360xTM0200|
-|   |   |clsm, green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat
 |Icarus-NLv3_Reynolds|||
 |   |CF0090x6C_DE0360xPE0180||
 |   |   |clsm, green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat
