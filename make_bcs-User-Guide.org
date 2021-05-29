@@ -69,7 +69,7 @@ The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the st
 
 MERRA-2, Reynolds, and Ostia are AMIP ocean grids while Tripolar is for the coupled model. Land-tiles are identical across all AMIP ocean grids for a given atmospheric grid. Thus, the land parameter files in the below example (green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat and all files in the clsm sub-directory at the 3rd level of the directory tree) are identical across all AMIP ocean grids coupled to the CF0090x6C atmospheric grid.
 
-In order to save time and space, once a set of land parameter files has been derived for a particular atmospheric grid with any AMIP ocean grid, we use those derived land parameter files on remaining two AMIP ocean grids coupled to the same atmospheric grid. When make_bcs's noland argument is used the script stops after deriving surface tile files. Thus, we run bin/make_bcs noland on two remaining AMIP grid combinations just to create surface tiles.
+In order to save time and space, once a set of land parameter files has been derived for a particular atmospheric grid with any AMIP ocean grid, we use those derived land parameter files on remaining two AMIP ocean grids coupled to the same atmospheric grid. When make_bcs's noland argument is used the script stops after deriving surface tile files. Thus, we run bin/make_bcs noland on remaining three AMIP grid combinations just to create surface tiles.
 
 /bin/make_bcs noland/
 
