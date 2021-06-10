@@ -33,7 +33,6 @@ Select
 1. *ICA*  for discover/nobackup/ltakacs/bcs/Icarus/
 1. *NL3*  for discover/nobackup/ltakacs/bcs/Icarus-NLv3/
 1. *NL4*  for discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
-1. *NL4p* for discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4p/
 
 equivalent parameter configuration and ancillary data.
 
