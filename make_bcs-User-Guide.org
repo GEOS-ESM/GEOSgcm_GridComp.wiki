@@ -51,6 +51,8 @@ equivalent parameter configuration and ancillary data.
 || *T2* --   Med-Resolution Tripolar 1   deg (MOM-Tripolar-Ocean:  360x200 )|
 || *T3* --  High-Resolution Tripolar 1/2 deg (MOM-Tripolar-Ocean:  720x410 )|
 || *T4* --  High-Resolution Tripolar 1/4 deg (MOM-Tripolar-Ocean: 1440x1080)|
+|| *T2MOM6* --  Med-Resolution Tripolar 1/4 deg (MOM6-Tripolar-Ocean: 360x210)|
+|| *T4MOM6* --  High-Resolution Tripolar 1/4 deg (MOM6-Tripolar-Ocean: 1440x1080)|
 || *CS* --  Cubed-Sphere Ocean               (Cubed-Sphere Data-Ocean      )|
 
 *** (4) Select group: 
