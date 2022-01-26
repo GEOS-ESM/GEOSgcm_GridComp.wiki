@@ -2,72 +2,17 @@
 make_bcs utility is a GEOS-ESM pre-processor whose source codes reside at: GEOSagcm_GridComp/GEOSphysics_GridComp/GEOSsurface_GridComp/Utils/Raster.
 The script creates surface tiles, surface boundary condition data fields (both fixed and time varying parameters) and writes out all model input files.
 
-* PROCEDURE
+** * FOR MORE DETAILS
 
-Build the model and create a link to the install/bin directory from the working directory. Enter the command bin/make_bcs to run the script. The script will ask below questions with available options to select from.
+1.  Build the model (GCM or GEOSldas).
+2.  cd [install-path]/bin
+3.  ./make_bcs -h
 
-*** (1) Enter the Atmospheric Horizontal Resolution Code to build:
-
-|Lat/Lon|Cubed-Sphere|EASE (land-only)|
-|---+---+-----|
-| *b* --  2  deg| *c12*  --  ~8   deg| *m1*  --  1km EASEv2 Grid|
-| *c* --  1  deg| *c24*  --  ~4   deg| *m3*  --  3km EASEv2 Grid|
-| *d* -- 1/2 deg| *c48* -- ~2  deg (224-km)| *m9*  --  9km EASEv2 Grid|
-| *e* -- 1/4 deg (35-km)| *c90* -- 1 deg (112-km)| *m36* -- 36km EASEv2 Grid|
-|| *c180* -- 1/2  deg (56-km)| *m25* -- 25km EASEv1 Grid|
-|| *c360* -- 1/4  deg (28-km)||
-|| *c720* -- 1/8  deg (14-km)||
-|| *c768* - 1/10 deg (12-km)||
-|| *c1000* - 1/10 deg (10-km)||
-|| *c1152* - 1/10 deg ( 8-km)||
-|| *c1440* - 1/16 deg ( 7-km)||
-|| *c1536* - 1/16 deg ( 6-km)||
-|| *c2880* - 1/32 deg ( 3-km)||
-|| *c3072* - 1/32 deg ( 3-km)||
-|| *c5760* - 1/64 deg (1.5-km)||
- 
-*** (2) Select the Land BCs version  to use:
-Select 
-1. *F25*  for Fortuna-2_5
-1. *GM4*  for discover/nobackup/ltakacs/bcs/Ganymed-4_0/
-1. *ICA*  for discover/nobackup/ltakacs/bcs/Icarus/
-1. *NL3*  for discover/nobackup/ltakacs/bcs/Icarus-NLv3/
-1. *NL4*  for discover/nobackup/projects/gmao/smap/bcs_temporary/NLv4/
-
-equivalent parameter configuration and ancillary data.
-
-(OR press ENTER if you want to use the latest *develop* version of land BCs.)
-
-/NOTE: Due to compiler differences, code improvements and bug fixes that have taken place since above/
-/archived BCs were created, some parameter files produced by current source codes may differ with/
-/those in archived BCs. Nevertheless, the impact of those differences on science is insignificant and/
-/the parameter files produced by current source codes can be considered as scientifically equivalence of achieved BCs./
-
-*** (3) Enter the Ocean Resolution Code to build (unless a land-only EASE grid was selected for Q1):
-| where:  | *O1* --   Low-Resolution Reynolds 1   deg (Lon/Lat Data-Ocean:  360x180 )|
-|| *O2* --   Med-Resolution Reynolds 1/4 deg (Lon/Lat Data-Ocean: 1440x720 )|
-|| *O3* --  High-Resolution    OSTIA 1/8 deg (Lon/Lat Data-Ocean: 2880x1440)|
-|| *T1* --   Low-Resolution Tripolar 3   deg (MOM-Tripolar-Ocean:  120x65  )|
-|| *T2* --   Med-Resolution Tripolar 1   deg (MOM-Tripolar-Ocean:  360x200 )|
-|| *T3* --  High-Resolution Tripolar 1/2 deg (MOM-Tripolar-Ocean:  720x410 )|
-|| *T4* --  High-Resolution Tripolar 1/4 deg (MOM-Tripolar-Ocean: 1440x1080)|
-|| *T2MOM6* --  Med-Resolution Tripolar 1/4 deg (MOM6-Tripolar-Ocean: 360x210)|
-|| *T4MOM6* --  High-Resolution Tripolar 1/4 deg (MOM6-Tripolar-Ocean: 1440x1080)|
-|| *CS* --  Cubed-Sphere Ocean               (Cubed-Sphere Data-Ocean      )|
-
-*** (4) Select group: 
-
-Once you entered the sponsor ID on discover, the script will submit a job. A job typically takes about 3-4 hours for most grid resolutions.
- 
-You can submit as many jobs as needed one after the other. 
-
-Due to NCCS memory and time allocation limits, it is possible for the SLURM job to fail for very-very high resolution grids like 1km EASE grid that has 129 million land tiles. 
-
-Please contact the land group in the event of a SLURM job failure or if you have any other questions.
+The script "help" option will list all available choices to select from.
 
 * NOTE : INSTRUCTIONS AFTER THIS LINE ARE ONLY FOR MODEL INTEGRATORS
 
-* HOW TO CONSTRUCT A GEOS-ESM BCSDIR
+** * HOW TO CONSTRUCT A GEOS-ESM BCSDIR
 The reader is referred to /discover/nobackup/ltakacs/bcs/Icarus-NLv3/ for the structure of a typical GEOS-ESM BCSDIR. There are 6 sub-directories at the root level of a BCSDIR: (i) land-only _EASE, (ii) _MERRA-2, (iii) _Reynolds, (iv) _Ostia, (v) _Tripolar, (vi) LAND. 
 
 MERRA-2, Reynolds, and Ostia are AMIP ocean grids while Tripolar is for the coupled model. Land-tiles are identical across all AMIP ocean grids for a given atmospheric grid. Thus, the land parameter files in the below example (green_clim_90x540.data, irrigation_90x540.dat, lai_clim_90x540.data, lnfm_clim_90x540.data, ndvi_clim_90x540.data, nirdf_90x540.dat, vegdyn_90x540.dat, visdf_90x540.dat and all files in the clsm sub-directory at the 3rd level of the directory tree) are identical across all AMIP ocean grids coupled to the CF0090x6C atmospheric grid.
