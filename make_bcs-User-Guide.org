@@ -5,8 +5,9 @@ The script creates surface tiles, surface boundary condition data fields (both f
 ** * FOR MORE DETAILS
 
 1.  Build the model (GCM or GEOSldas).
-2.  cd [install-path]/bin
-3.  ./make_bcs -h
+2.  source g5_modules.sh
+3.  cd [install-path]/bin
+4.  ./make_bcs -h
 
 The script "help" option will list all available choices to select from.
 
