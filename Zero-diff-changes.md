@@ -35,7 +35,7 @@ Perform the following sequence of tests.   If a test fails, do not waste resourc
 2. 1-day REPLAY with both baseline and feature executables  
    Verify all checkpoint/restart files between baseline and feature experiments are identical.
 3. 1-day zero-increment REPLAY with feature executable  
-   Verify all checkpoint/restart files between baseline and feature experiments are identical. This should also be identical to the runs in step 1.
+   Verify all checkpoint/restart files between baseline and feature experiments are identical. This must also be identical to the feature AMIP run in step 1.
 4. Run regress script (regress/gcm_regress.j)  
    Verify "success" status from regress job
 
