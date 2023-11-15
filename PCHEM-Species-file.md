@@ -1,6 +1,6 @@
 # Species File 
 The pchem component in GEOS requires the so called species file. This is some sort of temporally varying zonal average of some data it needs.
-Now most people when they setup an experiment via gcm_run.j will use a species file that only has data through mid 2017 so if you are doing a run through that time period and it crashes like this:
+Now when they setup an experiment via gcm_run.j it will use a species file by default that only has data through mid 2017 so if you are doing a run through that time period and it crashes like this:
 ```
  Error reading upper bracket month          -40
  Error reading upper bracket month          -40
