@@ -25,7 +25,7 @@ you probably hit the species file problem. The problem is that by default gcm_se
 # ----------------------------------------------------------
 /bin/ln -sf $BCSDIR/Shared/pchem.species.CMIP-5.MERRA2OX.197902-201706.z_91x72.nc4 species.data
 ```
-In the example above note that line that is uncommented. This is use a species file that as the name says, is valid from 1979 to 2017. If you go beyond that you will crash. If you need to run past mid 2017 you have several choices, you need to to tell it to link in one of the other species file **make sure only one is uncommented**. Probably you want to use the one that says 1-year climatology or the 228 year one. So uncomment one of them.
+In the example above note that line that is uncommented. This tells it to use a species file that as the name says, is valid from 1979 to 2017. If you go beyond that you will crash. If you need to run past mid 2017 you have several choices, you need to to tell it to link in one of the other species file **make sure only one is uncommented**. Probably you want to use the one that says 1-year climatology or the 228 year one. So uncomment one of them.
 
 There is one other wrinkle, you have to add something in the AGCM.rc to tell it how many years are in the file for some reason...
 In your AGCM.rc look for this, the merra2 one that is used by default has 39 years, hence the 39 you might see:
