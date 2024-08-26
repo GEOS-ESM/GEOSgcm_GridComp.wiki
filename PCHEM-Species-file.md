@@ -6,7 +6,7 @@ Now when they setup an experiment via gcm_run.j it will use a species file by de
  Error reading upper bracket month          -40
  NetCDF: Index exceeds dimension bound
 ```
-you probably hit the species file problem. The problem is that by default gcm_setup tells gcm_run.j (or if the model version if v11.6.0 or greater this will be in your linkbcs file) to use this species file, if you look in gcm_run.j (or linkbcs in v11.6.0 or greater) you will see these lines:
+you probably hit the species file problem. The problem is that by default gcm_setup tells gcm_run.j **(or if the model version if v11.6.0 or greater this will be in your linkbcs file)** to use this species file, if you look in gcm_run.j (or linkbcs in v11.6.0 or greater) you will see these lines:
 ```
 # DAS or REPLAY Mode (AGCM.rc:  pchem_clim_years = 1-Year Climatology)
 # --------------------------------------------------------------------
