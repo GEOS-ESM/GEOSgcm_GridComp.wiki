@@ -36,3 +36,5 @@ In your AGCM.rc look for this, the merra2 one that is used by default has 39 yea
 you need to change the `pchem_clim_years:` entry, if you use the species file that says "DAS or REPLAY" sent this to 1. If you use CMIP-5 set it to 228
 
 Which one you use, up to you, this is just to address the problem at hand. 
+
+**Once again, in model versions greater than or equal to v11.6.0 the symlink you need to modify will be in the linkbcs file!**
