@@ -4,7 +4,7 @@ The "boundary conditions" (bcs) define the geometry of the model's computational
 
 A particular set of bcs is defined by (i) a version identifier, (ii) the horizontal resolution of the atmospheric model grid, and (iii) the horizontal resolution of the ocean model grid (or ancillary SST data).  
 
-On Discover, bcs datasets are archived at `/discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles/` .
+On Discover, bcs datasets are archived at `/discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles/`.
 
 Some sets, for example `Icarus` or `Icarus-NLv3` from legacy format `/discover/nobackup/projects/gmao/bcs_shared/legacy_bcs/` are now in new archived area `ICA` and `NL3` and are binary identical just reorganized to more user friendly layout. 
 
