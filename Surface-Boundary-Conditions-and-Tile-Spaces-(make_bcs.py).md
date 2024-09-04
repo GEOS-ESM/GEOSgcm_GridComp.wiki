@@ -4,7 +4,14 @@ The "boundary conditions" (bcs) define the geometry of the model's computational
 
 A particular set of bcs is defined by (i) a version identifier, (ii) the horizontal resolution of the atmospheric model grid, and (iii) the horizontal resolution of the ocean model grid (or ancillary SST data).  
 
-On Discover, bcs datasets are archived at `/discover/nobackup/projects/gmao/bcs_shared/legacy_bcs/`. 
+On Discover, bcs datasets are archived at `/discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles/` .
+
+Some sets, for example `Icarus` or `Icarus-NLv3` from legacy format `/discover/nobackup/projects/gmao/bcs_shared/legacy_bcs/` are now in new archived area `ICA` and `NL3` and are binary identical just reorganized to more user friendly layout. 
+
+- This new layout now separates boundary conditions for tile `/geometry` information and `/land` information. 
+- New layout also renames coupled grids. And package now creates coupled grids with no additional post processing. 
+- Example: 
+`/discover/nobackup/projects/gmao/ssd/aogcm/atmosphere_bcs/Icarus/MOM5/CF0180x6C_TM1440xTM1080` is `/discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles/NL3/geometry/CF0180x6C_M6TP1440x1080` in the new layout. 
 
 In the GEOSgcm_GridComp source code, the utility scripts and programs that create the bcs datasets are stored in `./GEOSsurface_GridComp/Utils/Raster/makebcs/`.  To generate a set of bcs, follow these steps:
 
@@ -19,9 +26,7 @@ On Discover, the script will submit one SLURM job per version/resolution combina
 
 The output from `make_bcs.py` requires some reorganization and linking of files and directories so that the directory tree looks like that of the bcs archive mentioned above and the model can find and read the required bcs files.  
 
-The Reynolds and OSTIA ocean grid options are for the atmosphere-only GCM (prescribed SSTs).  The tripolar ocean grid options are for the coupled ocean/atmosphere model. The processing of surface tiles in the latter bcs includes extra steps to make them work for the dynamic ocean model and results in a slightly different land mask compared to that used in the atmosphere-only GCM of the same atmospheric resolution.
-
-The land bcs make up the bulk of the bcs complexity.  The `make_bcs` script creates a resolution-specific README file for the land bcs in the `./clsm/` sub-directory.  
+The land bcs make up the bulk of the bcs complexity.  The `make_bcs` script creates a resolution-specific README file for the land bcs in the `.land/clsm/` sub-directory.  
 
 Questions should be addressed to the [LDAS Gatekeepers](https://github.com/orgs/GEOS-ESM/teams/ldas-gatekeepers) and the [GCM Gatekeepers](https://github.com/orgs/GEOS-ESM/teams/gcm-gatekeepers).
 
@@ -29,7 +34,7 @@ Questions should be addressed to the [LDAS Gatekeepers](https://github.com/orgs/
 
 **INSTRUCTIONS BELOW ARE FOR MODEL GATEKEEPERS ONLY**
 
-## How to construct a GEOS-ESM bcs directory
+## How to construct a GEOS-ESM bcs directory in case of `legacy_bcs`
 
 Refer to `/discover/nobackup/projects/gmao/bcs_shared/legacy_bcs/Icarus-NLv3/` for the structure of a typical GEOS-ESM bcs directory. There are 6 sub-directories at the root level: 
 
