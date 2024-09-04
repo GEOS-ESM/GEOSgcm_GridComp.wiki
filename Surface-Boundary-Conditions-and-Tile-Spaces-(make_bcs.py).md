@@ -10,7 +10,7 @@ Some sets, for example `Icarus` or `Icarus-NLv3` from legacy format `/discover/n
 
 - This new layout now separates boundary conditions for tile `/geometry` information and `/land` information. 
 - New layout also renames coupled grids. And package now creates coupled grids with no additional post processing. 
-- Example: 
+- Example for grid name change (TM1440xTM1080 to M6TP1440x1080): 
 `/discover/nobackup/projects/gmao/ssd/aogcm/atmosphere_bcs/Icarus/MOM5/CF0180x6C_TM1440xTM1080` is `/discover/nobackup/projects/gmao/bcs_shared/fvInput/ExtData/esm/tiles/NL3/geometry/CF0180x6C_M6TP1440x1080` in the new layout. 
 
 In the GEOSgcm_GridComp source code, the utility scripts and programs that create the bcs datasets are stored in `./GEOSsurface_GridComp/Utils/Raster/makebcs/`.  To generate a set of bcs, follow these steps:
