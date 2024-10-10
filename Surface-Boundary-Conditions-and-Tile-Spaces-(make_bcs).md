@@ -1,0 +1,1 @@
+[make_bcs.py](https://github.com/GEOS-ESM/GEOSgcm_GridComp/wiki/Surface-Boundary-Conditions-and-Tile-Spaces-(make_bcs.py))
