@@ -145,3 +145,138 @@ Notes:
 - Run2 skips the correction entirely when `DSG` is missing.
 - A null `SF` for a real tracer is treated as optional. A mis-spelled tracer or Surface field name would therefore give no flux and no error. I could not tell from the code whether this is intended.
 - Correction to the Wiring section above: TRI's source is the Physics `EXPORT` state, not Surface. TRG, DTG, FSTAR and DFSTAR come from Surface.
+
+---
+
+# Part 2: Additional survey findings
+
+Everything below was added after the original analysis. Nothing in Part 1 was changed.
+
+## Open items left by Part 1
+1. Only the rank-3 `ESMFL_BundleGetPointerByName3` was read. The rank-2 variant has not been confirmed to nullify empty fields.
+2. A misspelled tracer or Surface field name gives a null `SF` and no error. Whether this is intended is unknown.
+3. Header comment mismatches in `GEOS_TurbulenceGridComp.F90` lines 104-145: TRG is Run1-only (not "Used only by Run2"); the `DiffuseLike` default is `dflt_q`; "four attributes" lists three.
+4. The header says adding a dummy field to an empty bundle fails. This is not enforced in the code.
+
+## Bundle usage in Turbulence (`GEOS_TurbulenceGridComp.F90`)
+All six are declared with `DATATYPE = MAPL_BundleItem`.
+
+| Bundle | Spec | Dims |
+|---|---|---|
+| TR | Import, 562-571 | HorzVert, center |
+| TRG | Import, 574-581 | HorzOnly |
+| DTG | Import, 585-592 | HorzOnly |
+| TRI | Export, 1130-1137 | HorzVert |
+| FSTAR | Export, 1140-1147 | HorzOnly |
+| DFSTAR | Export, 1150-1157 | HorzOnly |
+
+Local declarations: line 2928 (TR); 5244-5248 (Run1); 5798-5802 (Run2).
+
+Iteration and access:
+- 3120-3122: `ESMF_StateGet(IMPORT,'TR')` then `FieldBundleGet(TR, fieldCOUNT=NTR)`. Only the count is used, for the aerosol PBL calculation.
+- Run1: TR and TRG fetched at 5323-5324; TRI, FSTAR, DFSTAR at 5343-5345. 5362 counts TR into `KM`. 5368-5377 assert TRI, TRG, FSTAR, DFSTAR have the same count `KM`. 5395 is the by-index `FieldBundleGet(TR, K, FIELD)` loop. 5426-5434 use `ESMFL_BundleGetPointerToData` by name (`NAME`, `NAME//'IT'`, `'HAT'`, `'FLX'`, `'DFL'`).
+- Run2: 5969-5974 get the bundles; 5979 and 5985 count TR and DTG; 6083 is the SHVC "S first" index get; 6162 is the main index get; 6194-6202 use `NAME//'DEL'` for DTG.
+
+Attributes read per TR field with `ESMF_AttributeGet`:
+- `DiffuseLike`: Run1 5404 (default `dflt_q`), Run2 6171 (default `dflt_Q`).
+- `FriendlyToTURBULENCE`: Run1 5411, Run2 6178. Default false.
+- `WeightedTendency`: Run1 5418, Run2 6185. Default false.
+
+Extra header mismatch: the comment around 5226-5232 says `WeightedTendency` defaults to true, but the code defaults it to false.
+
+Only Turbulence reads these attributes. The only other reference is GCHP-only, `@geos-chem/Interfaces/GCHP/Chem_GridCompMod.F90:2055-2064`, which checks that a field is not also friendly to TURBULENCE.
+
+## Population in `GEOS_PhysicsGridComp.F90` (Initialize, ~2190-2420)
+- **TR (2203):** `ESMF_StateGet(GIM(TURBL),'TR')`.
+  - `S` with `DiffuseLike="S"`, `WeightedTendency=.TRUE.` (2210-2214).
+  - `U`, `V` with `DiffuseLike="U"` (2219-2228).
+  - Turbulence exports `TKESHOC` and `QT2` with `DiffuseLike="Q"` (2231-2242). `QT3` is commented out.
+  - `MAPL_GridCompGetFriendlies(GC,"TURBULENCE",BUNDLE)` for Physics' own `QW` (2253), then for Moist (2256) and Chem (2259).
+  - Names are printed (2262-2270), then count and `NAMES` list are taken (2276-2285). `NAMES` drives all other bundles.
+- **TRI (2293-2307):** from Physics `EXPORT`, `Q` mapped to `QVIT`, alias `<N>IT`.
+- **TRG (2316-2324):** `GEX(SURF)`, `<N>HAT`.
+- **DTG (2333-2354):** `GEX(SURF)`, `DELSS/DELUS/DELVS/DELQS` for S/U/V/Q, else the tracer name; alias `<N>DEL`.
+- **FSTAR (2363-2384):** `GIM(SURF)`, `SH/TAUX/TAUY/EVAP`, else the name; alias `<N>FLX`.
+- **DFSTAR (2393-2414):** `GIM(SURF)`, `DSH/DFU/DFV/DEVAP`, else the name; alias `<N>DFL`.
+- **Disconnected imports:** `MAPL_TerminateImport` on SURF imports `SH, TAUX, TAUY, EVAP, DEWL, FRSL, DSH, DFU, DFV, DEVAP, DDEWL, DFRSL` (1898-1906), and on Turbulence `TR`, `TRG`, `DTG` (1942-1946).
+- **Run-time access:** line 3174, with SYNCTQ on, Physics Run does `ESMF_StateGet(GIM(TURBL),'TR')` and `BundleGetPointerToData('S')` to overwrite `S`.
+
+## Who is friendly to TURBULENCE
+`FRIENDLYTO` in an internal spec sets the `FriendlyToTURBULENCE` field attribute (`MAPL_Generic.F90:6888-6915`).
+- **Physics:** `QW`, `FRIENDLYTO='TURBULENCE:MOIST'` (line 208).
+- **Turbulence:** `TKH`, `FRIENDLYTO='TURBULENCE'` (`GEOS_TurbulenceGridComp.F90:2404`). It is not in TR.
+- **Moist:** all microphysics interfaces (GFDL_1M, BACM_1M, MGB2_2M, NSSL_2M, THOM_1M) set `QV` to `DYNAMICS:TURBULENCE:CHEMISTRY:ANALYSIS`, and `QLLS, QLCN, QILS, QICN` to `DYNAMICS:TURBULENCE`. Depending on scheme also `QRAIN, QSNOW, QGRAUPEL` and `NCPL, NCPI, NRAIN, NSNOW, NGRAUPEL`. See `GEOS_GFDL_1M_InterfaceMod.F90:88-97` and `GEOS_MGB2_2M_InterfaceMod.F90:117-143`. `CLLS`, `CLCN` are DYNAMICS-only. `GEOS_GF_InterfaceMod.F90:68-70` `CNV_TR` is not TURBULENCE.
+- **Chem:** GOCART2G (DU, SS, SU, NI, CA, all `DYNAMICS:TURBULENCE:MOIST`), MAM, ACHEM (`ACHEM_GridCompMod.F90:627-716`), CARMA (`CARMAchem_GridCompMod.F90:231`), PChem (`GEOS_PChemGridComp.F90:412-474`), StratChem.
+- **GWD:** none. **Surface:** none (self-friendly only); Surface is a data source for TRG, DTG, FSTAR and DFSTAR.
+
+No component other than Turbulence consumes these six bundles. Unrelated friendly bundles: `TRADV` (Dynamics), `TRANA` (Analysis), `MTR`, `MTRI`, `H2ORTRI`, `MCHEMTRI` (Moist, 2425-2520), `FriendlyToMOIST` (`Process_Library.F90:376-398`).
+
+## MAPL connectivity facts (`/home/bmauer/models/geos_v11.11.0/GEOSgcm/src/Shared/@MAPL/generic`)
+- `MAPL_AddConnectivity` (`MAPL_Generic.F90:305-310`): Rename (5104-5129, scalar `SRC_NAME/SRC_ID/DST_NAME/DST_ID`), RenameMany (5135-5158), Many (5165-5189, array `SHORT_NAME`; no scalar form). Storage in `VarConn.F90:37-80`.
+- `MAPL_AddConnectivityE2E` (5075-5095) is commented out of the generic interface (306); used by `MAPL_StateAddExportSpecFrmChldName` (3670-3692).
+- Wiring is `MAPL_WireComponent` (~7060-7330). Sibling export to import: `varIsConnected` at 7212 and 7234. Renames are supported. If specs match it does a direct `MAPL_Reconnect`, otherwise it needs the same precision and builds a coupler.
+- Bundles are one VarSpec, so connections are bundle-to-bundle. Code that would skip friendly bundles is `#if 0`'d out (7188-7192).
+- Export to export: child exports are promoted to the parent when a connection targets `import=MAPL_Self` (7119-7154), matching by child short name, so renames are not applied in that pass. `MAPL_AddExportSpec(..., CHILD_ID=...)` is the usual route (e.g. `GEOS_PhysicsGridComp.F90:1405-1425`).
+- No connection from a component's export to its own import (`I==J` skipped).
+- Import to import: unsatisfied child imports are promoted to the parent under the same name, with no rename. `MAPL_TerminateImport` and `DoNotConnect` (5194-5249; `MAPL_AnyChildImport` at 7165) block this.
+- `MAPL_GenericConnCheck` (8352-8420, called at 746) fails if any connection or do-not-connect entry was never used.
+- Ungridded dims: `UNGRIDDED_DIMS`, `UNGRIDDED_NAME/UNIT/COORDS` on Import/Export/Internal specs (3308-3326, 3500-3523, 3833-3861); attributes set at 6858-6866; fields are rank 4. GOCART2G uses them (`DU2G_GridCompMod.F90:245`, `SS2G_GridCompMod.F90:169`, `OH_GridCompMod.F90:615`). `MAPL_GridCompGetFriendlies` splits rank-4 fields into per-bin 3D fields (8130-8165; `Base_Base_implementation.F90:3191`).
+
+## Tracer list: dynamic at runtime
+TR is built at Initialize from `GetFriendlies` over Moist, Chem and Physics. `NTR` and `KM` come from `FieldCount` at run time (3122, 5362, 5979).
+- Always present: `S, U, V, TKESHOC, QT2` (hard-coded, 2205-2242) and `QW`.
+- Moist: about 7 base fields, plus 3 precipitation species (GFDL_1M) or up to 8 more (MGB2_2M). Depends on the runtime scheme.
+- Chem: depends on enabled providers and runtime `nbins`.
+- No fixed total was found.
+
+---
+
+# Part 3: Redesign discussion, removing ESMF_FieldBundle
+
+Goal: eliminate all `ESMF_FieldBundle`s for these six items and use plain `ESMF_Field`s with connections like other items. Added constraint: Physics must not access its children's states. Assumed: bit-for-bit results, Turbulence-only scope, other friendly bundles (TRADV, MTR and so on) left alone.
+
+## Options considered
+- **A. Static per-tracer specs.** Rejected. Turbulence `SetServices` cannot know the tracer names, which Moist and Chem fix only in their own `SetServices`.
+- **B. Per-tracer specs plus `MAPL_AddConnectivity`.** Chosen, because it is the only option that satisfies the constraint. Physics collects names after the Moist and Chem `SetServices`, passes them to a late Turbulence registration, and wires by name.
+- **C. Fortran arrays of fields in an internal-state type.** Least invasive and keeps bit-for-bit, but Physics `Initialize` still calls `ESMFL_StateGetField` on `GEX(SURF)`, `GIM(SURF)`, `GIM(TURBL)` and `EXPORT`. Rejected because it breaks the constraint.
+- **D. One rank-4 ungridded field per role.** Static specs, but per-tracer attributes need side arrays, friendlies are already split on collection, and copying loses zero-copy sharing. Not pursued.
+
+## Plan for Option B
+1. **Turbulence** (`GEOS_TurbulenceGridComp.F90`):
+   - Remove the six bundle specs (562-592, 1130-1160).
+   - `SetServices` takes a tracer table (name, `DiffuseLike`, `WeightedTendency`, `Friendly`, `HasSurface`). Per tracer, imports `<N>`, plus `<N>HAT` and `<N>DEL` if `HasSurface`; exports `<N>IT`, plus `<N>FLX` and `<N>DFL` if `HasSurface`.
+   - Run1 and Run2 (5395, 6083, 6162) and line 3122 loop over the table, not over bundles or `ESMF_AttributeGet`.
+   - Optional fields are omitted from the spec set rather than EMPTY. Use an explicit has-flag rather than relying on null pointers, because an unconnected import is allocated, not null. This is the bit-for-bit risk.
+2. **Physics** (`GEOS_PhysicsGridComp.F90`):
+   - Call the Moist and Chem `SetServices` first, then collect names with `MAPL_GridCompGetFriendlies` (gridcomp handles, not states). Pass the list to Turbulence by gridcomp attribute, config resource or a new `MAPL_MethodAdd` hook.
+   - Wire with `MAPL_AddConnectivity`: TRG `<N>HAT` from Surface; DTG `DELSS, DELUS, DELVS, DELQS` to `SDEL, UDEL, VDEL, QDEL`; TRI via `AddExportSpec` with `CHILD_ID` including `QVIT` to `QIT`; FSTAR and DFSTAR as normal Turbulence-export to Surface-import connections (`SH, TAUX, TAUY, EVAP, DSH, DFU, DFV, DEVAP`).
+   - Delete the `ESMFL_StateGetField` blocks (2293-2414) and the `TerminateImport` calls (1898-1906, 1942-1946).
+3. **Surface:** `SHAT` and `DELxS` are already exports and its flux imports stay. No spec changes beyond the connectivity.
+
+## Problems identified
+1. **FSTAR and DFSTAR direction:** a Turbulence export to a Surface import is a normal sibling connection, so this is fine and lets the Surface-side `TerminateImport` go.
+2. **Friendly tracers are internal fields, not exports.** `MAPL_AddConnectivity` only goes export to import. Decision: **export the tracers** (below).
+3. **Same-component connection:** `TKESHOC` and `QT2` are Turbulence's own exports feeding its own TR. MAPL skips `I==J`, so Turbulence must read its own export memory directly. `QW`, `S`, `U`, `V` come in as Physics imports through normal connectivity.
+4. **In-place update:** `S = SX` (friendly write-back) and the SYNCTQ overwrite at 3174 need writable shared memory. A reconnected import shares the owner's memory, so it works, and Physics reaches `S` through its own import.
+5. **`MAPL_GenericConnCheck`:** every connection must be consumed, so connected names must match Turbulence's registered specs per scheme and bin count.
+6. **Spec ordering:** registering Turbulence late changes MAPL setup order. Check the export promotion (7119-7154) and the other friendly bundles for order dependence.
+
+## Decision: export the tracers
+- Each Moist and Chem component adds a normal export spec for every tracer whose `FriendlyTo` contains `TURBULENCE`, sharing memory with the internal field. A copy would break the in-place write-back. Whether MAPL supports an export aliased to an internal field is unverified. If not, the export would be pointer-assigned in the component's `Initialize` or `Run`.
+- Scope: Moist (GFDL_1M, BACM_1M, MGB2_2M, NSSL_2M, THOM_1M) and Chem (GOCART2G bins, MAM, ACHEM, CARMA, StratChem, PChem). The Moist and Chem wrappers must promote their children's exports with `CHILD_ID`. GOCART bins are 4D ungridded, so they need a 4D export that Turbulence splits, or per-bin exports.
+- Physics needs a name registry exposed through the gridcomp handle (attribute or config), not states.
+
+## Risks
+- **Scale:** touches every Moist microphysics scheme and every Chem provider. This is the largest part.
+- **Memory aliasing** is the main technical risk for bit-for-bit.
+- **Double ownership:** Dynamics and Analysis still read the same tracers as friendlies. The export must not change their `FRIENDLYTO` behaviour.
+- **GCHP:** `Chem_GridCompMod.F90:2055-2064` has its own friendly handling and needs the same treatment or an exclusion.
+
+## Suggested order
+1. Prototype one tracer (`QV` from GFDL_1M) exported, connected and read by Turbulence, and confirm the export aliases internal memory. Compare bit-for-bit.
+2. Add the tracer table and spec loop to Turbulence and convert Run1 and Run2.
+3. Move the Physics wiring to `SetServices` with `AddConnectivity`.
+4. Roll out the exports to the other Moist and Chem components.
+5. Remove the bundle code and the `TerminateImport` calls, then run and compare against baseline.
+
+Status: analysis only. No source files were modified.
