@@ -280,3 +280,46 @@ Goal: eliminate all `ESMF_FieldBundle`s for these six items and use plain `ESMF_
 5. Remove the bundle code and the `TerminateImport` calls, then run and compare against baseline.
 
 Status: analysis only. No source files were modified.
+
+---
+
+# Part 4: Alternative, keep the bundles but remove Physics access to child states
+
+Constraint: Physics must not access its children's states. This is a sketch from the survey findings. None of the MAPL behaviour below has been tested.
+
+## Idea
+Make each bundle belong to one component, and let MAPL share it across components with ordinary connectivity. Today Physics reaches into `GIM(TURBL)`, `GEX(SURF)`, `GIM(SURF)` and `EXPORT` to fill the bundles. Instead, each component fills a bundle in its own state.
+
+## Why it can work
+A bundle is a single VarSpec, so MAPL can already connect bundles (`MAPL_WireComponent`, ~7060-7330 in `MAPL_Generic.F90`):
+- **Sibling export to import:** a direct reconnect when the specs match. The importer then holds the same bundle object.
+- **Unsatisfied child import:** promoted to the parent import under the same name.
+
+## Per-bundle proposal
+
+| Bundle | Owner fills it in its own state | Link |
+|---|---|---|
+| **TR** | Physics. It puts `S`, `U`, `V` (its own imports), `QW` (its own internal) and the Moist and Chem friendlies into a Physics-level `TR` bundle. | Physics declares an import bundle `TR`. Turbulence's `TR` import is promoted to it by same-name import-to-import. |
+| **TRG, DTG** | Surface. It exports one bundle of its own `SHAT`, `UHAT`, `VHAT`, `QHAT` fields, and one for `DELSS`, `DELUS`, `DELVS`, `DELQS`. Fields are keyed by tracer name (`S`, `U`, `V`, `Q`). | `AddConnectivity` from Surface's export bundle to Turbulence's import bundle. |
+| **FSTAR, DFSTAR** | Surface. It declares import bundles and adds its own `SH`, `TAUX`, `TAUY`, `EVAP`, `DSH` and so on, keyed by tracer name. | `AddConnectivity` from Turbulence's export bundle to Surface's import bundle. |
+| **TRI** | Physics. It declares a bundle of its own export fields `<N>IT`. | Same as TR, via import-to-import. This means flipping TRI to an import in Turbulence, or a child-export promotion plus aliasing in Physics. |
+
+- **Physics:** touches only its own state, plus `MAPL_GridCompGetFriendlies(GCS(MOIST|CHEM))` for names. That is a MAPL API call, not opening a child state.
+- **Surface:** adds fields to its own bundles. It needs no tracer list, because only `S`, `U`, `V`, `Q` have surface fields.
+- **Turbulence:** lookup changes from `NAME//'HAT'` to `NAME` inside a dedicated bundle. The `<N>HAT/DEL/FLX/DFL/IT` suffix scheme goes away. Run1 and Run2 change a few lines each.
+
+## Gains over the no-bundle design (Part 3)
+- No per-tracer specs, no late Turbulence registration, no changes to Moist or Chem. The tracer list stays dynamic and the friendly-tracer problem disappears.
+- No export-to-same-component problem.
+- Bundles keep zero-copy field sharing, so bit-for-bit should hold.
+
+## To verify before committing
+1. **Bundle sharing:** confirm the reconnect shares the bundle object rather than building a coupler that copies. The `#if 0`'d code at 7188-7192 suggests friendly-bundle handling here is fragile.
+2. **Initialize ordering:** fields must be added before anything reads them. `GEOS_TurbulenceGridComp.F90:3122` reads the `TR` count, so check whether it runs in Initialize or Run.
+3. **Missing fields:** a tracer absent from `TRG` means "not in the bundle", not an EMPTY placeholder. `ESMFL_BundleGetPointerToData` must return null for a missing name, or callers need an existence check.
+4. **Required imports:** Physics' new import bundles get promoted to the Agcm level unless handled. They need `MAPL_TerminateImport` or a not-required flag, and `MAPL_GenericConnCheck` must still pass.
+5. **TRI direction:** Turbulence exports TRI today. Making it an import that Physics fills with its own export fields must not break the `WeightedTendency` write path.
+6. **Spec equality:** the bundle specs on both sides must match, or MAPL inserts a coupler.
+
+## Verdict
+Much smaller than exporting the tracers. It touches Physics, Turbulence and Surface only, and nothing in Moist or Chem. Items 1 and 3 decide whether it works and can be checked read-only.
