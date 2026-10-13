@@ -323,3 +323,71 @@ A bundle is a single VarSpec, so MAPL can already connect bundles (`MAPL_WireCom
 
 ## Verdict
 Much smaller than exporting the tracers. It touches Physics, Turbulence and Surface only, and nothing in Moist or Chem. Items 1 and 3 decide whether it works and can be checked read-only.
+
+---
+
+# Part 5: Verification of the Part 4 open questions
+
+These are code readings of the MAPL, ESMF and GEOS source. Nothing was run. Paths are shortened to `Generic` (`MAPL/generic/MAPL_Generic.F90`), `VarSpec` (`generic/VarSpec.F90`), `ESMFL` (`base/ESMFL_Mod.F90`), `Phys` (`GEOS_PhysicsGridComp.F90`) and `Turb` (`GEOS_TurbulenceGridComp.F90`).
+
+| # | Question | Result |
+|---|---|---|
+| 1 | Does bundle connection share the object? | Yes |
+| 2 | When is the `TR` count at `Turb:3122` read? | Fine |
+| 3 | What happens for a name that is not in the bundle? | Error, not null. Needs a fix. |
+| 4 | What happens to an unsatisfied import bundle in Physics? | Manageable |
+| 5 | Can TRI become an import? | Yes |
+| 6 | Do the specs have to match? | Yes, DIMS and VLOCATION |
+
+## 1. Wiring of bundle items: shared object, not a copy
+- The skip for friendly bundles at `Generic:7188-7192` is inside `#if 0`, so bundle imports go through normal wiring.
+- If `EX_SPECS(N) == IM_SPECS(K)` (`Generic:7251`), MAPL calls `MAPL_Reconnect`, with no coupler. The SHORT_NAME is temporarily swapped so names match (`Generic:7244-7250`).
+- The coupler branch (`Generic:7262-7270`) runs only when the specs differ. `GenericCplComp.F90` has no bundle handling, and `MAPL_SetVarSpecForCC` skips bundle items (`Generic:8315`). Avoid this branch.
+- `MAPL_Reconnect` (`Generic:7684-7724`) only calls `MAPL_LinkCreate`. The sharing happens at the root's SetServices (`Generic:740-815`), which copies FIELDPTR, BUNDLEPTR and STATEPTR from the lowest-label spec (`Generic:808-813`). `MAPL_VarSpecSetBundlePtr` (`VarSpec:753-766`) sets `SPEC%SPECPtr%BUNDLE => BUNDLEPTR`. Both specs then point at one `ESMF_FieldBundle`.
+- `MAPL_StateCreateFromSpecNew` (`Generic:6595-6618`) creates the bundle if it does not exist yet, otherwise reuses the handle, then adds it to its own state. Whichever component initializes first creates it. A side effect: the `RESTART` attribute is overwritten by whichever component creates its state last (`Generic:6613`).
+- Fields added after wiring are visible to both sides, because `ESMF_FieldBundle` is a pointer to a shared container (ESMF `ESMF_FieldBundle.cppF90:108-114`). `MAPL_FieldBundleAdd` (`Base_Base_implementation.F90:2469-2525`) also updates the shared `MAPL_BundleItemOrderList` attribute. Caveat: this was read from ESMF source found at `/home/mathomp4/ESMF_Crash`, which may not be the build GEOS links.
+- Import-to-import promotion shares the same spec: `MAPL_VarSpecAddRefToList` (`StateSpecification.F90:501-`) stores `SPECPtr => ITEM%SPECPtr`, called at `Generic:7285`, with `MAPL_Reconnect` on duplicates (`Generic:7292-7301`). The parent creates its import state after the children initialize (`Generic:1123`, `1126`), so it reuses the child's bundle. A duplicate name with a non-equal spec is a hard failure (`VarSpec:1540-1555`).
+- Precedent: `AERO_DP` is a Chem export bundle (`GEOS_ChemGridComp.F90:473-478`) connected at `Phys:1683-1688` to a Surface import (`GEOS_SurfaceGridComp.F90:645-651`), HorzOnly on both.
+
+## 2. `Turb:3122` timing
+- It sits in the contained routine `REFRESH` (`Turb:2854-5207`) inside `RUN1` (`Turb:2522-5660`), called at `Turb:2823` only when the refresh alarm rings. It is not in Initialize. Turbulence has no custom Initialize (`Turb:60`, `266-268`).
+- Physics Initialize calls `MAPL_GenericInitialize` at `Phys:2168`, which initializes the children first. The bundle fill code runs afterwards (`Phys:2203-2420`), so Run sees filled bundles.
+
+## 3. Name not in the bundle
+- `ESMFL_BundleGetPointerToData` (`ByName2` and `ByName3`, `ESMFL:717-763`) calls `ESMF_FieldBundleGet(BUNDLE, NAME, FIELD=...)` then `_VERIFY(STATUS)`.
+- Null is returned only when the field exists but is not `COMPLETE`, i.e. an EMPTY placeholder (created by `ESMFL_StateGetField`, `ESMFL:272-286`).
+- A name that is not in the bundle should give a non-success rc from ESMF's container lookup (`ESMF_FieldBundle.cppF90:2073-2078`). I did not read the C++ container.
+- Callers `VERIFY_` after each call (Run1 `Turb:5426-5435`, Run2 `Turb:6194-6203`), so a missing name makes Run1 and Run2 fail.
+- Count asserts: Run1 requires TRI, TRG, FSTAR and DFSTAR counts to equal TR's (`Turb:5368-5380`, `_ASSERT(KM==K)`), and Run2 checks the DTG count (`Turb:5985-5989`). Only TR must be non-null (`Turb:5439`).
+- Consequence for Part 4: a bundle holding only S, U, V and Q needs an existence check before each lookup, and the count asserts must be relaxed.
+
+## 4. Unsatisfied import bundle declared in Physics
+- An import that no sibling provides and that is not do-not-connect is promoted to the parent (`Generic:7279-7289`), repeating at each level up to the root.
+- Each state creates an empty bundle from the spec (`Generic:6595-6604`).
+- At the root, ExtData fills only what is in its rc file. For anything else it logs "ExtData could not satisfy import" and continues (`ExtDataGridCompMod.F90:~771-773`; `MAPL_CapGridComp.F90:~690-712`).
+- There is no REQUIRED attribute in `Generic`. `MAPL_AddImportSpec` defaults `RESTART` to `MAPL_RestartOptional` (`Generic:3366`). Imports are only read from a restart if `IMPORT_RESTART_FILE:` is set (`Generic:1565-1573`).
+- `MAPL_GenericConnCheck` (`Generic:8352-8420`) only checks for unused CONNECT or DO_NOT_CONNECT entries. It does not check that imports are satisfied, but a `TerminateImport` naming something that does not exist would fail it.
+- Existing pattern: Physics calls `MAPL_TerminateImport(SHORT_NAME=['TR','TRG','DTG'], CHILD=TURBL)` (`Phys:1941-1945`) and does the same for Moist `MTR` (`Phys:1970-1973`). That adds a do-not-connect entry (`Generic:5197-5217`), sets `PARENTIMPV=.false.` (`Generic:7197-7203`), and stops promotion.
+- Rule: if Physics fills the bundle itself, add a `TerminateImport`. Otherwise the spec propagates to the root and sits empty.
+- Not determinable from code: whether the real driver or ExtData configuration treats a stray empty root import differently.
+
+## 5. TRI direction
+- TRI is a Turbulence export today (`Turb:1130-1137`). Turbulence writes through pointers into field data (`SOI = ...` at `Turb:5600-5605`, `6296-6303`, `6386-6390`), not with `MAPL_FieldBundleAdd`.
+- Physics Initialize adds the fields (`Phys:2293-2306`) using `ESMFL_StateGetField(EXPORT, ...)`, so each bundle field shares the array of the Physics export. A name missing from the export state gets an EMPTY field and a null pointer. It asserts the name is not already in the bundle (`ESMFL:~243`), so it must run once.
+- MAPL has no write protection on imports. Physics already writes into the Turbulence `TR` import via `ESMFL_BundleGetPointerToData(BUNDLE,'S',SFORTURB)` and `SFORTURB = SAFMOIST` (`Phys:3174-3178`).
+- `WeightedTendency` is a per-field ESMF attribute (`Turb:5418`, `6185`) that only decides whether `DP` is applied when writing `SOI`. It is independent of direction.
+
+## 6. Spec equality
+- `MAPL_VarSpecEQ` (`VarSpec:1373-1401`) compares `SHORT_NAME`, `DIMS`, `LOCATION`, `HALOWIDTH`, `PRECISION`, and `ACCMLT_INTERVAL` and `COUPLE_INTERVAL` if both are non-zero.
+- It ignores LONG_NAME, UNITS, FIELD_TYPE, STAT (where `MAPL_BundleItem` lives, under `#if 0`), RESTART and direction.
+- Import vs export direction does not matter, and the names match because wiring swaps them first.
+- DIMS and VLOCATION must match. A mismatch (HorzVert vs HorzOnly, or Center vs None) makes `==` false, which leads to the coupler branch that has no bundle support (item 1). `MAPL_VarSpecSamePrec` is also asserted there (`Generic:7263`).
+- For TR and TRI style bundles, both sides should use `DIMS=MAPL_DimsHorzVert, VLOCATION=MAPL_VLocationCenter` (`Turb:563-570`, `1130-1137`).
+- The same `==` applies when a child import is promoted to a parent that already has that name. A mismatch is a hard failure (`VarSpec:1540-1555`).
+
+## Effect on the Part 4 plan
+- The Part 4 verdict still holds: no changes to Moist or Chem, and the bundles keep sharing memory.
+- New requirement: a "field exists" check in Turbulence before each lookup, plus relaxed count asserts, if a bundle holds only S, U, V and Q.
+- Physics import bundles that Physics fills need a `TerminateImport`.
+- Both ends of each link must use identical DIMS and VLOCATION.
+- Still unverified: the ESMF shallow-copy behaviour on the real build, the C++ container error return for a missing name, and the driver or ExtData handling of stray root imports.
